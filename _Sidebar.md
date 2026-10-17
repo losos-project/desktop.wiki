@@ -24,6 +24,7 @@
   - [The terminal](The-terminal)
   - [Sonne](Sonne)
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
+  - [LosOS boxes](LosOS-boxes)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
   - [glibc and stock packages](glibc-and-stock-packages)
