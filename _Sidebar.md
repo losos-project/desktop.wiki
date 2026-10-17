@@ -22,6 +22,7 @@
   - [Danube](Danube)
   - [System-wide ad blocking](System-wide-ad-blocking)
   - [The terminal](The-terminal)
+  - [Sonne](Sonne)
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
