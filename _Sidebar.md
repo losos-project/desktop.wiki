@@ -13,6 +13,7 @@
   - [Trying it in quickemu](Trying-it-in-quickemu)
   - [First-boot setup](First-boot-setup)
   - [Signing in](Signing-in)
+  - [More than one person](More-than-one-person)
   - [Releases and GHCR](Releases-and-GHCR)
   - [The memory allocator](The-memory-allocator)
   - [The security report](The-security-report)
