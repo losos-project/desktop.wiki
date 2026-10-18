@@ -29,7 +29,9 @@ is [derisk's own](The-terminal), `derisk-terminal`: the theme's monospace font t
 Nerd Font build, so the icons prompts and TUIs print show, drawn on the GPU
 or, where there is none, in software. The code editor is
 [Sonne](Sonne), the project's fork of Zed, which opens text and source
-files on the PC image.
+files on the PC image. derisk's command palette finds files by name and by
+what is in them, with the line that matched, from an index of each person's
+home that `derisk-index.service` keeps up to date as files change.
 
 derisk moves the way the launch film does, and quickens as each person gets
 used to it. It counts the time they spend at the desktop, unlocked and not
