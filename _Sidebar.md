@@ -24,10 +24,12 @@
   - [Danube](Danube)
   - [System-wide ad blocking](System-wide-ad-blocking)
   - [The terminal](The-terminal)
+  - [Ask derisk](Ask-derisk)
   - [The Store](The-Store)
-  - [Sonne](Sonne)
+  - [The Agent](The-Agent)
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
   - [LosOS boxes](LosOS-boxes)
+  - [Windows app support](Windows-app-support)
   - [Backups to a LosOS box](Backups-to-a-LosOS-box)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)

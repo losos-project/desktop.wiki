@@ -3,8 +3,10 @@ nixpkgs 26.05 shipped 260.4, so the installer does the same job by hand with
 the same tools. nixos-unstable now carries 261, so sysinstall is available;
 the installer has not been moved onto it yet. It is its own small live system, `nixos/installer/`, on its own ISO,
 and `nixos/modules/installer.nix` evaluates it from the OS's configuration.
-A machine that keeps Windows uses the [Windows installer](The-Windows-installer)
-instead, which installs the same release beside it.
+
+> [!TIP]
+> A machine that keeps Windows uses the [Windows installer](The-Windows-installer)
+> instead, which installs the same release beside it.
 
 Under UEFI, the ISO's appended FAT partition holds GRUB as
 `EFI/BOOT/BOOT<ARCH>.EFI`, which chainloads the installer's UKI from the ISO
@@ -12,12 +14,12 @@ Under UEFI, the ISO's appended FAT partition holds GRUB as
 disc or a stick. Either way GRUB's menu and the Plymouth splash after it look
 as they do on an installed system, and say "LosOS Desktop installer"
 ([Boot loader and boot screen](Boot-loader-and-boot-screen)). Either way the initrd mounts the ISO by its volume label and the Nix store from a squashfs
-on it. It carries `wpa_supplicant` and no NetworkManager. networkd runs DHCP
-on every physical wired port, built in or USB, as soon as a cable is in, at
-boot or later, and prefers it over Wi-Fi when both are up; a machine with a
-cable in is online with nothing asked. Otherwise derisk talks to
-`wpa_supplicant` over its control socket to scan for and join a Wi-Fi
-network, which networkd then runs DHCP on too. Of the firmware NixOS would add, only
+on it. It runs NetworkManager with NixOS's defaults, as the installed system
+does. NetworkManager runs DHCP on every wired port, built in or USB, as soon
+as a cable is in, at boot or later, and prefers it over Wi-Fi when both are
+up; a machine with a cable in is online with nothing asked. Otherwise derisk
+scans for and joins a Wi-Fi network through NetworkManager with `nmcli`.
+Of the firmware NixOS would add, only
 `linux-firmware` is on the medium, because most Wi-Fi cards do not start
 without it.
 
@@ -61,16 +63,17 @@ behind an "Erase and install" button before anything is touched. Then:
 
 So an install is an update into an empty slot, from the release the ISO came
 with ([Releases](Releases-and-GHCR)): an ISO from `nightly-20261010T2127` installs
-that nightly, and one from a tagged release installs that release. Neither
+that nightly, and one from `weekly-20261012T0300` installs that weekly
+release, whose system then follows the weekly releases. Neither
 is a copy of the OS on the medium. sysupdate cannot read a GitHub release
 as it is, since each architecture's manifest there is `SHA256SUMS-<arch>`
 and a file of 2 GiB or more is split into `.part-NN` assets, so
 `losos-installer` serves the release to it from `127.0.0.1`: `SHA256SUMS`
 and its signature are the architecture's, and a split file is its parts
 one after the other. sysupdate checks the signature and every hash itself,
-as it does for the channel. The backend finds the release through GitHub's
-API by the version in its file names, a tagged release before the nightly
-of the same build. Where it finds none, such as an ISO built from a branch
+as it does for the channel. The backend asks GitHub's API for the
+release by its tag, which it makes from the cadence and version the ISO was
+built as. Where it finds none, such as an ISO built from a branch
 or a local build, the install reads the channel and gets its newest
 release, through the channel's index on the documentation site
 ([Releases](Releases-and-GHCR)) when the OS updates from GitHub Releases.

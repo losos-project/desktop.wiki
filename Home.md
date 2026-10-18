@@ -27,11 +27,14 @@ GTK's covers the file chooser and the rest. The web browser is
 [ad blocking](System-wide-ad-blocking) from filter lists covers every app. The terminal
 is [derisk's own](The-terminal), `derisk-terminal`: the theme's monospace font through its
 Nerd Font build, so the icons prompts and TUIs print show, drawn on the GPU
-or, where there is none, in software. The code editor is
-[Sonne](Sonne), the project's fork of Zed, which opens text and source
-files on the PC image. derisk's command palette finds files by name and by
+or, where there is none, in software. [The Agent](The-Agent), on the PC
+image, runs Claude Code in a window of its own, with live previews of the
+apps it builds, and derisk's palette hands it whatever it was asked. derisk's command palette finds files by name and by
 what is in them, with the line that matched, from an index of each person's
-home that `derisk-index.service` keeps up to date as files change.
+home that `derisk-index.service` keeps up to date as files change. It
+also takes requests in plain words: [Ask derisk](Ask-derisk) carries out
+the ones its rules don't follow with a small language model that runs on
+the computer, through Ollama.
 
 derisk moves the way the launch film does, and quickens as each person gets
 used to it. It counts the time they spend at the desktop, unlocked and not
@@ -46,8 +49,10 @@ The same OS also builds as one generic system image for Treble phones and
 tablets that take GSIs and run Linux 5.10 or newer, over
 [Halium](https://halium.org) (`nixos/halium/`): NixOS's systemd initrd as the
 phone's `init_boot` or beside its own ramdisk in `boot`, the phone's own kernel, and its vendor HALs running in an LXC container. The
-[web flasher](Web-flasher) installs it from a browser. It has not run on a
-device yet; [Halium GSI](Halium-GSI) says how it boots.
+[web flasher](Web-flasher) installs it from a browser.
+
+> [!WARNING]
+> The GSI has not run on a device yet; [Halium GSI](Halium-GSI) says how it boots.
 
 [losos](https://codeberg.org/dasmatus/losos) is the headless sibling: an
 appliance with no desktop, no graphical session and no seat management, on
