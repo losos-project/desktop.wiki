@@ -30,6 +30,7 @@
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
   - [LosOS boxes](LosOS-boxes)
   - [Windows app support](Windows-app-support)
+  - [arm64 macOS machines](arm64-macOS-machines)
   - [Backups to a LosOS box](Backups-to-a-LosOS-box)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
