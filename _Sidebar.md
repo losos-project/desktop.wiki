@@ -31,7 +31,9 @@
   - [LosOS boxes](LosOS-boxes)
   - [Windows app support](Windows-app-support)
   - [Android app support](Android-app-support)
+  - [macOS app support](macOS-app-support)
   - [arm64 macOS machines](arm64-macOS-machines)
+  - [App windows](App-windows)
   - [Backups to a LosOS box](Backups-to-a-LosOS-box)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
