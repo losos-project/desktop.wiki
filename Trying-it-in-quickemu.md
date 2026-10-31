@@ -12,10 +12,10 @@ the PC LosOS expects, not the smallest one it boots on:
 | Graphics | virtio GPU with GL (virgl) |
 
 > [!IMPORTANT]
-> The firmware has to be UEFI with Secure Boot off for the reasons in
-> [Boot loader and boot screen](Boot-loader-and-boot-screen): GRUB chainloads a UKI
-> nobody has signed. Only a UEFI boot goes through systemd-stub, which
-> measures the UKI into the TPM, so with the TPM the
+> The firmware has to be UEFI. Secure Boot is off so that a local build,
+> which is not signed, starts as well as a release, which is
+> ([Secure Boot](Secure-Boot)). Only a UEFI boot goes through
+> systemd-stub, which measures the UKI into the TPM, so with the TPM the
 > [security report](The-security-report) finds both and the VM is the machine a
 > laptop would be. Like every machine it never [hibernates](Hibernation).
 
@@ -30,7 +30,7 @@ default, and it leaves most of the rest to `/home`. 8 GB of RAM is twice what
 
 quickemu needs `swtpm` beside QEMU for the TPM. The installer ISO is in every
 nightly release on [the releases
-page](https://github.com/losos-project/losos-desktop/releases), as
+page](https://github.com/losos-project/desktop/releases), as
 `losos-desktop_<version>_<arch>-installer.iso`. Save it next to the config,
 under the name the config gives it:
 
