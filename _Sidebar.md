@@ -47,6 +47,7 @@
   - [arm64 macOS machines](arm64-macOS-machines)
   - [App windows](App-windows)
   - [Backups to a LosOS box](Backups-to-a-LosOS-box)
+  - [Screenshots](Screenshots)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
   - [glibc and stock packages](glibc-and-stock-packages)
