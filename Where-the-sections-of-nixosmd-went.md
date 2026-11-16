@@ -7,7 +7,7 @@ where each section went.
 |---|---|
 | (the introduction) | [LosOS Desktop](Home) |
 | What this trusts from outside | [What this trusts from outside](What-this-trusts-from-outside) |
-| The components/ submodules | [What this trusts from outside](What-this-trusts-from-outside#the-components-submodules) |
+| The component inputs | [What this trusts from outside](What-this-trusts-from-outside#the-component-inputs) |
 | Building | [Building](Building) |
 | glibc and stock packages | [glibc and stock packages](glibc-and-stock-packages) |
 | The memory allocator | [The memory allocator](The-memory-allocator) |
