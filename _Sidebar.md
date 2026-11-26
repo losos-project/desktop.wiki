@@ -29,7 +29,6 @@
   - [Schizo mode](Schizo-mode)
   - [VPN](VPN)
 - **Desktop and apps**
-  - [GTK and Qt on a phone](GTK-and-Qt-on-a-phone)
   - [One icon theme](One-icon-theme)
   - [Danube](Danube)
   - [System-wide ad blocking](System-wide-ad-blocking)
@@ -50,7 +49,6 @@
   - [Screenshots](Screenshots)
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
-  - [glibc and stock packages](glibc-and-stock-packages)
   - [Binary cache](Binary-cache)
   - [pm on LosOS](pm-on-LosOS)
 - **Phones**
