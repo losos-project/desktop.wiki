@@ -7,8 +7,11 @@
 
 ## Why not
 
-The kernel is [locked down](Kernel-hardening), and a locked-down kernel
-refuses to hibernate in any mode. A hibernation image is the whole of kernel
+The kernel can be [locked down](Kernel-hardening), and a locked-down kernel
+refuses to hibernate in any mode. Lockdown is off by default since
+[battery](Battery) saving needs it off, so nothing here stops hibernation
+on a default build, but the image no longer carries the pieces that did it
+safely, and a build with lockdown on still refuses. A hibernation image is the whole of kernel
 memory written to disk and read back on the next boot. Lockdown exists to keep
 root from changing the running kernel, and an image root could edit before a
 resume would undo that. Nothing in mainline Linux authenticates the image well
