@@ -26,4 +26,5 @@ This file used to hold all the build documentation on one page. Comments in
 | Uranium | [Danube](Danube), which replaced it |
 | Active users and the choice screens | [Active users and the choice screens](Active-users-and-the-choice-screens) |
 | One icon theme | [One icon theme](One-icon-theme) |
+| The cursor theme | [The cursor theme](The-cursor-theme) |
 | What is not done | [What is not done](What-is-not-done) |

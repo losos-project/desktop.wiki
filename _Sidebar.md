@@ -30,6 +30,7 @@
   - [VPN](VPN)
 - **Desktop and apps**
   - [One icon theme](One-icon-theme)
+  - [The cursor theme](The-cursor-theme)
   - [Danube](Danube)
   - [System-wide ad blocking](System-wide-ad-blocking)
   - [The terminal](The-terminal)
@@ -42,6 +43,7 @@
   - [The gaming machine](The-gaming-machine)
   - [The games machine](The-games-machine)
   - [Focus mode](Focus-mode)
+  - [How the desktop draws](How-the-desktop-draws)
   - [Battery](Battery)
   - [Android app support](Android-app-support)
   - [macOS app support](macOS-app-support)

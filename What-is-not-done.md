@@ -6,12 +6,15 @@ working part.
 - Testing. Every CI run boots the x86_64 image in QEMU with `nix flake check`,
   under UEFI and SeaBIOS ("Tested" in [Boot loader](Boot-loader-and-boot-screen)). That
   covers first-boot partitioning, finding root, dm-verity `/usr`, boot counting
-  and blessing a new UKI, laptop hibernate and resume with a TPM, the installer
-  ISO under both firmwares, and an install from a nightly's files through to
-  the installed disk's first boot. Not yet seen: a running system taking an
-  update from the channel and booting it (the tests rename a UKI to fake one),
-  the aarch64 image starting at all (the arm64 runner has no KVM, and emulation
-  times out waiting for the disk), and any of it on a real PC.
+  and blessing a new UKI, laptop hibernate and resume with a TPM, and the
+  installer ISO under both firmwares, including its disk layout and the
+  encrypted root. Not yet seen: an install that runs from the ISO's release
+  through to the installed disk's first boot (the installer test stops at the
+  download, so the menu `losos-limine-menu` writes after it is only checked on
+  synthetic disks), a running system taking an update from the channel and
+  booting it (the tests rename a UKI to fake one), the aarch64 image starting at
+  all (the arm64 runner has no KVM, and emulation times out waiting for the
+  disk), and any of it on a real PC.
 - A complete image build. CI builds release images within its runner time
   budget. Local builds may take longer.
 - A recovery shell under UEFI. The root shell from
@@ -101,9 +104,10 @@ working part.
   same frame: there is no extended desktop, and a display on another card
   stays dark. `losos-kms` picks the card that actually has a display on it at
   each greeter and session start (`nixos/modules/kms.nix`); the choice has not
-  been tried on a real dual-GPU machine. There is no CPU compositor renderer
-  in pinned derisk/mcsapi: software rendering is Mesa llvmpipe under the
-  existing EGL/GBM path. X11 apps run through xwayland-satellite, a user unit
+  been tried on a real dual-GPU machine. There is no separate CPU compositor
+  renderer in pinned derisk/mcsapi: the processor draws by default, which is
+  Mesa llvmpipe under the existing EGL/GBM path ([rendering](How-the-desktop-draws)),
+  and no real card has run it yet; the VM tests are llvmpipe all the way. X11 apps run through xwayland-satellite, a user unit
   started with the session. It has served an X11 client under headless weston,
   not yet under derisk's compositor.
 - Wi-Fi, Bluetooth and power modes in Settings. The **Network** page uses
