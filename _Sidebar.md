@@ -54,6 +54,7 @@
 - **Building blocks**
   - [What this trusts from outside](What-this-trusts-from-outside)
   - [Binary cache](Binary-cache)
+  - [System control](System-control)
   - [pm on LosOS](pm-on-LosOS)
 - **Phones**
   - [Halium GSI](Halium-GSI)
