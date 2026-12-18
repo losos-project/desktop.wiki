@@ -7,9 +7,9 @@ The OS is a NixOS configuration: `flake.nix` plus the modules in `nixos/`. It
 uses stock glibc packages from nixpkgs `nixos-unstable`, pinned by
 `flake.lock`, for `x86_64-linux` and `aarch64-linux`. Nix fetches them from
 cache.nixos.org, and paths that CI already built come from the project's GHCR
-cache ([Binary cache](Binary-cache)). [pm](https://github.com/losos-project/pm)
-ships in the image as the system manager, and you use it to build and run
-software on the running system ([pm on LosOS](pm-on-LosOS)).
+cache ([Binary cache](Binary-cache)). [`losos-system`](System-control)
+administers the machine, and [`losos-machine`](Virtual-machine-desktop) makes its virtual
+machines.
 
 ![The derisk overview: the open windows as tiles, workspaces along the top, and the clock, suggested apps, services, calendar and notes beside them](images/overview.png)
 
@@ -68,7 +68,6 @@ nixpkgs provides the packages. This repository adds:
 - `src/losos-swap`, which sizes a swap partition to the machine's RAM for `systemd-repart`.
 - `src/losos-installer`, the backend behind `derisk installer` on the
   [installer](The-installer) ISO.
-- `plugins/`, pm plugins that let pm build files call `nix` and the image tools.
 - `proxy/`, the GHCR binary cache and update proxy, which CI also uses.
 - `tools/nix-cache-push`, which CI uses to fill that cache.
 

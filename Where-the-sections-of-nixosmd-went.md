@@ -11,9 +11,6 @@ This file used to hold all the build documentation on one page. Comments in
 | glibc and stock packages | [Building](Building#glibc-and-stock-packages) |
 | The memory allocator | [The memory allocator](The-memory-allocator) |
 | Binary cache | [Binary cache](Binary-cache) |
-| pm's plugins | [pm on LosOS](pm-on-LosOS#pms-plugins) |
-| Driving the flake from pm | [pm on LosOS](pm-on-LosOS#driving-the-flake-from-pm) |
-| nixpkgs in a pm build | [pm on LosOS](pm-on-LosOS#nixpkgs-in-a-pm-build) |
 | Where the OS lives | [Where the OS lives](Where-the-OS-lives) |
 | What maps to what | [What maps to what](What-maps-to-what) |
 | Everything systemd, and the exceptions | [Everything systemd, and the exceptions](Everything-systemd-and-the-exceptions) |
