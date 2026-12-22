@@ -5,7 +5,7 @@ image, updates with `systemd-sysupdate`, and gives every user an encrypted
 
 The OS is a NixOS configuration: `flake.nix` plus the modules in `nixos/`. It
 uses stock glibc packages from nixpkgs `nixos-unstable`, pinned by
-`flake.lock`, for `x86_64-linux` and `aarch64-linux`. Nix fetches them from
+`flake.lock`, for `x86_64-linux`. Nix fetches them from
 cache.nixos.org, and paths that CI already built come from the project's GHCR
 cache ([Binary cache](Binary-cache)). [`losos-system`](System-control)
 administers the machine, and [`losos-machine`](Virtual-machine-desktop) makes its virtual
@@ -16,11 +16,9 @@ machines.
 ## What you get
 
 Apps that the image does not carry come from [Flathub](https://flathub.org)
-through derisk's [Store](The-Store). On a PC they run in
+through derisk's [Store](The-Store). They run in
 [their own machine](Virtual-machine-desktop#the-flatpak-machine), and their file dialogs
-run in [the portal machine](The-portal-machine). On a phone they run on the
-host, and derisk's own portal backend draws their consent dialogs with
-`derisk-gpui ask`.
+run in [the portal machine](The-portal-machine).
 
 - [Danube](Danube) is the web browser: WPE WebKit in an mcsapi window.
 - [Ad blocking](System-wide-ad-blocking) uses filter lists and covers every app.
@@ -29,7 +27,7 @@ host, and derisk's own portal backend draws their consent dialogs with
 - [`derisk-terminal`](The-terminal) renders on the GPU, or in software without
   one, and uses the Nerd Font build of the theme's monospace font.
 - [The Agent](The-Agent) runs Claude Code in its own window, with live previews
-  of the apps it builds. It is on the PC image only.
+  of the apps it builds.
 
 The command palette finds files by name and by content, PDFs and office
 documents included. It searches an index of your home and any folders you add
@@ -46,18 +44,6 @@ speed up over a few days until they run four times faster. They never
 disappear. derisk counts the time in `~/.local/state/derisk/familiarity`.
 **Settings › Appearance › Familiar motion** turns this off or restarts the
 count, and **Reduce motion** still swaps motion for cross-fades.
-
-## Phones
-
-The same OS builds as one generic system image (GSI) for Treble phones and
-tablets on Linux 5.10 or newer, over [Halium](https://halium.org), in
-`nixos/halium/`. The phone keeps its own kernel, its vendor HALs run in an LXC
-container, and NixOS's systemd initrd goes in `init_boot`, or next to the
-phone's ramdisk in `boot`. The [web flasher](Web-flasher) installs it from a
-browser.
-
-> [!WARNING]
-> The GSI has not run on a device yet. [Halium GSI](Halium-GSI) explains how it boots.
 
 ## What this repository writes itself
 

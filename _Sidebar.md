@@ -55,9 +55,6 @@
   - [What this trusts from outside](What-this-trusts-from-outside)
   - [Binary cache](Binary-cache)
   - [System control](System-control)
-- **Phones**
-  - [Halium GSI](Halium-GSI)
-  - [Web flasher](Web-flasher)
 - **History and gaps**
   - [What maps to what](What-maps-to-what)
   - [What is not done](What-is-not-done)
