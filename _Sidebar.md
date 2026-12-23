@@ -35,6 +35,7 @@
   - [System-wide ad blocking](System-wide-ad-blocking)
   - [The terminal](The-terminal)
   - [Ask derisk](Ask-derisk)
+  - [Skydive](Skydive)
   - [The Store](The-Store)
   - [The Agent](The-Agent)
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
