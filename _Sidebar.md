@@ -37,6 +37,7 @@
   - [Ask derisk](Ask-derisk)
   - [Skydive](Skydive)
   - [The Store](The-Store)
+  - [App machines](App-machines)
   - [The Agent](The-Agent)
   - [Active users and the choice screens](Active-users-and-the-choice-screens)
   - [LosOS boxes](LosOS-boxes)
@@ -56,6 +57,7 @@
   - [What this trusts from outside](What-this-trusts-from-outside)
   - [Binary cache](Binary-cache)
   - [System control](System-control)
+  - [What needs elevated privileges](What-needs-elevated-privileges)
 - **History and gaps**
   - [What maps to what](What-maps-to-what)
   - [What is not done](What-is-not-done)

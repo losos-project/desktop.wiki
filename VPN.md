@@ -4,7 +4,8 @@ in sys-vpn, a small machine of its own. The PC's own networks, its printers
 and LosOS boxes stay in reach. While the tunnel is down, everything else
 goes nowhere.
 
-It is off until someone sets a provider, as root or through polkit:
+It is off until an administrator sets a provider. `set` and `off` ask for their
+password ([What needs elevated privileges](What-needs-elevated-privileges)):
 
 ```sh
 losos-vpn providers               # the providers it takes, with their owners
