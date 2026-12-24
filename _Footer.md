@@ -1,1 +1,1 @@
-Generated from [docs/](https://github.com/losos-project/desktop/tree/3f9bda6eb4f46839a26cd79a5d9b0aab9e57ee0b/docs) in the repository at every change; edit the pages there, since an edit made here is overwritten.
+Generated from [docs/](https://github.com/losos-project/desktop/tree/a81a61b1a11108eb1125b0a05317cbd88c9270fd/docs) in the repository at every change; edit the pages there, since an edit made here is overwritten.
