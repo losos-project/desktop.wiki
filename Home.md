@@ -17,8 +17,8 @@ machines.
 
 Apps that the image does not carry come from [Flathub](https://flathub.org)
 through derisk's [Store](The-Store). They run in
-[their own machine](Virtual-machine-desktop#the-flatpak-machine), and their file dialogs
-run in [the portal machine](The-portal-machine).
+[a machine each](App-machines), and their file dialogs run in
+[the portal machine](The-portal-machine).
 
 - [Danube](Danube) is the web browser: WPE WebKit in an mcsapi window.
 - [Ad blocking](System-wide-ad-blocking) uses filter lists and covers every app.
