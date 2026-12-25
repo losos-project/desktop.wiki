@@ -21,22 +21,36 @@ text goes as one key press per character, and Ctrl+C, Ctrl+X and Ctrl+V move
 data between WebKit's clipboard and the desktop's.
 
 WebKit runs on the main thread under GLib's main loop, and the window on a
-second thread under GPUI's (`engine.rs` and `window/`). Two bounded crossbeam
+second thread under GPUI's. Two bounded crossbeam
 channels join them, with no locks. The window sends commands. WebKit sends
 events, such as a new tab, a title, a frame or a permission request, and wakes
 the window after each. A frame that doesn't fit in the channel is dropped for the next.
 The other threads (derisk's menus, URLs handed over by later `danube` runs, and
 the captive portal recheck) are scoped to the same `run` and end with WebKit.
 
-There are no Rust bindings for WPE's 2.0 API, so the crate generates its own.
-`build.rs` runs bindgen over the installed `wpe/webkit.h` and
+There are no Rust bindings for WPE's 2.0 API, so `danube-webkit` generates its
+own. `build.rs` runs bindgen over the installed `wpe/webkit.h` and
 `wpe/headless/wpe-headless.h`, allowlisted to WebKit's and WPE's symbols and a
 few GLib calls, and `ffi.rs` includes the result. A WebKit update that changes
-a signature fails to compile instead of failing at runtime. `webkit.rs` wraps
+a signature fails to compile instead of failing at runtime. The crate wraps
 the objects in types such as `Display`, `WebView`, `View`, `Toplevel`,
 `Settings`, `NetworkSession` and `FilterStore`. Each owns one reference,
-releases it on drop, and takes closures for signals. `engine.rs` holds the tab
-logic on top and has no `unsafe`.
+releases it on drop, and takes closures for signals. `danube-engine` holds the
+tab logic on top and has no `unsafe`.
+
+The crates are in `src/danube/crates/`:
+
+| Crate | What it holds |
+| --- | --- |
+| `danube` | The program: its arguments, starting the two threads, the sandboxes, `--background` and the captive portal window |
+| `danube-window` | The window: tabs, bars, find, keys and pointer, and derisk's menus |
+| `danube-engine` | WebKit's thread: tabs, downloads, permissions, notifications, uploads and the extension runtime |
+| `danube-extensions` | Extensions on disk: signed packages, manifests, the store, and what each may reach |
+| `danube-webauthn` | Security keys |
+| `danube-shared` | What the window and the engine send each other, the settings, the library and aria2 |
+| `danube-webkit` | WebKit, GLib and D-Bus as safe Rust types |
+| `danube-sandbox` | The launcher that sandboxes the browser and WebKit's web processes |
+| `danube-gpc` | The library in each web process that sends Global Privacy Control |
 
 The browser runs in the Danube machine and links Arch's `wpewebkit` package.
 This repository doesn't compile WebKit: nixpkgs packages only WebKitGTK, and a
@@ -172,7 +186,7 @@ WebKit decides what is a download: a response it can't show, a link with
 `download`, or an extension's `downloads.download`. Once the response arrives,
 Danube names the file from the server's or extension's name. For a plain GET
 over HTTP or HTTPS, it stops WebKit's transfer and hands the file to
-[aria2](https://aria2.github.io/) (`src/danube/crates/danube/src/downloads.rs`).
+[aria2](https://aria2.github.io/) (`src/danube/crates/danube-shared/src/downloads.rs`).
 aria2 requests the final address after redirects, with what WebKit would have
 sent: the cookies from WebKit's jar, HttpOnly included, the Referer and the
 User-Agent. It splits the file over one connection per hardware thread, up to
@@ -208,7 +222,7 @@ a notification server, Danube reports the result in a toast.
 Danube runs Chrome extensions, Manifest V2 and V3, straight from the Chrome Web
 Store, and Firefox extensions written to the same API. WebKitGTK and WPE leave
 the extension runtime to the browser, so Danube has its own in
-`src/danube/crates/danube/src/extensions`. Bitwarden's unmodified Chrome
+`src/danube/crates/danube-engine/src/runtime`. Bitwarden's unmodified Chrome
 extension signs in to a self-hosted server, unlocks, and fills logins from its
 popup, from Ctrl+Shift+L and from its menu in the page's field.
 
@@ -256,12 +270,44 @@ How an extension runs:
   call into a page's main frame, so each context collects messages and events
   by sending a request that the runtime answers once there is something to
   deliver.
+- Each extension has a secret of its own, which `api.js` carries only on that
+  extension's pages. A page has to show it to register, and a hidden view
+  registers only as the extension it was opened for, so no extension's page can
+  pass for another's and read its storage or messages.
 - A sandboxed extension page in a web page's frame, such as Bitwarden's menu in
   a login field, has an opaque origin, and WebKit won't let it load anything
   from the extension's scheme. Danube serves it with its scripts and style
   sheets inlined and adds the script hashes to its policy. When the page
   switches style sheet, for example to a theme, Danube swaps in that file
   inlined.
+
+What an extension may reach, which `danube-extensions` decides:
+
+- To run a script or add CSS in a page (`scripting.executeScript`, or Manifest
+  V2's `tabs.executeScript`), it needs a host permission for that page, or
+  `activeTab` and you pressing its button or shortcut there. That press covers
+  one tab at one site, and ends when the tab goes to another site or closes, or
+  the extension reloads. An extension that opens its own popup gets nothing
+  from it. The pages in `content_scripts` don't count. Only `http`, `https` and
+  `file` pages do, never an extension's, and Danube checks the page that runs,
+  not one still loading. A frame of a site the extension can't reach is left
+  out, or refuses the call that names it.
+- In Manifest V3, `scripting.*` needs the `scripting` permission too.
+  Registering a content script needs that permission in both versions, and a
+  host permission that covers every page the script is for. No content script
+  runs in an extension's pages.
+- It sees a tab's address and title only with the `tabs` permission, for pages
+  it can reach, or for its own pages. That holds for `tabs`, `windows`, events
+  and the sender of a message. In other tabs `url` and `title` are missing, as
+  in Chrome.
+- `webNavigation` and `downloads`, their events included, need the permission
+  of that name.
+- It can't open a `javascript:` address in a tab.
+
+Permissions the manifest calls optional count as given from the start.
+`permissions.request` never asks you: it answers whether the manifest lists
+what was asked for, optional or not. So read an extension's optional
+permissions as part of what you agree to by installing it.
 
 What an extension can't do here:
 
@@ -287,10 +333,16 @@ that site, once or remembered. Remembered answers are lines in
 `~/.config/danube/permissions` in the form `host kind allow|deny`, which you
 can edit or delete.
 
+A page that is on its way out can't ask. While the next address loads, the old
+page still runs, and Danube refuses its requests rather than put them under the
+next site's name. Its notifications keep the name of the site that sent them.
+When WebKit leaves it unclear which page a tab has, Danube refuses until the
+next load.
+
 ## Security keys
 
 WebKit builds Web Authentication only for Apple's ports, so on Linux a page
-finds no `navigator.credentials`. Danube adds it in `webauthn.rs`, so sites
+finds no `navigator.credentials`. Danube adds it in `danube-webauthn`, so sites
 such as Proton, GitHub or your bank can register and use a security key:
 
 - `webauthn.js` runs in the top frame's page world before the page's scripts.
@@ -300,12 +352,14 @@ such as Proton, GitHub or your bank can register and use a security key:
 - `webauthn-bridge.js` runs in Danube's own world in the same frame, the only
   place the message handler exists, and relays calls and answers. Frames inside
   the page have no bridge, so an embedded site can't ask in the top site's
-  name.
-- `webauthn.rs` checks each call against the tab's address as WebKit knows it,
-  never what the page claims. The relying party must be the page's host or a
-  parent domain, never a public suffix such as `co.uk` or `github.io`. Then
-  Danube builds the client data and talks CTAP2, or CTAP1 for old U2F keys, to
-  every USB key, using Mozilla's `authenticator` crate from Firefox.
+  name. The bridge adds the origin of the page it is in; a page can't write
+  another there.
+- `danube-webauthn` compares that origin with the tab's address as WebKit knows it,
+  so a page that asks while the tab is already going elsewhere is refused. The
+  relying party must be the page's host or a parent domain, never a public
+  suffix such as `co.uk` or `github.io`. Then Danube builds the client data and
+  talks CTAP2, or CTAP1 for old U2F keys, to every USB key, using Mozilla's
+  `authenticator` crate from Firefox.
 
 A bar names the site and asks you to touch your key. If the key wants its PIN,
 the bar has a field and shows the remaining tries. **Cancel**, closing the tab

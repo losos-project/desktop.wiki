@@ -32,8 +32,10 @@ working part.
   with the recovery key.
 - [Several disks](Where-the-OS-lives#more-than-one-disk). They are joined, not
   mirrored, and only when installing: Settings cannot add a disk, take one out
-  or replace one that failed. With one missing, `/home` is not mounted and the
-  system stops in emergency mode without saying which disk it wants. The
+  or replace one that failed. With one missing the
+  system [stops at a text screen](Where-the-OS-lives#when-a-disk-is-missing) that lists
+  the disks it did find; it cannot name the missing one, and a system whose
+  disk broke for good can only be installed again. The
   [Windows installer](The-Windows-installer) and
   [LosOS's layout](The-installer#installing-lososs-layout) take one disk. No
   real PC has been installed this way yet.
@@ -44,6 +46,12 @@ working part.
   Microsoft-signed shim, because LosOS's shim has not been through
   shim-review. Each PC enrolls LosOS's key in MokManager once. Releases are signed only once the `SECURE_BOOT_KEY` secret and
   `nixos/keys/secure-boot.crt` are both in place.
+- The installer's own programs under Secure Boot. The signature on the ISO
+  covers its kernel and initrd, not the squashfs its programs are in, which is
+  found by volume label and mounted without a hash. An altered stick can run
+  altered programs under the signed kernel
+  ([Secure Boot](Secure-Boot)). The fix is a dm-verity hash of the squashfs
+  on the UKI's command line, as `/usr` has.
 - Hibernation. No machine hibernates: the locked-down kernel refuses, and
   mainline Linux can't authenticate a hibernation image well enough
   ([Hibernation](Hibernation)).
@@ -80,6 +88,9 @@ working part.
   - Some firmware and Windows updates put Windows Boot Manager first again.
     LosOS moves its entry back each time it starts. Until then Windows boots by
     default, and LosOS is in the firmware boot menu.
+- [Updating the installer itself](The-installer#updating-the-installer-itself).
+  The ISO looks for a newer installer and derisk shows no page to take it, so
+  it needs a command in the root shell. No real PC has been updated this way.
 - [Installer reports](The-installer#reporting-a-failed-install) cover only a
   failed install. The backend writes them, so nothing is reported when the
   backend itself stops or derisk crashes. A report needs a GitHub account and a
@@ -97,7 +108,7 @@ working part.
   offloads apps to the other.
 - More than one display. `derisk display-manager` starts `derisk greeter` (the
   lock screen as login screen) and, after login, `derisk session --execute`
-  (`nixos/modules/desktop.nix`). Each takes the seat from logind and scans out
+  (`nixos/modules/display-manager.nix`). Each takes the seat from logind and scans out
   through DRM/KMS. mcsapi drives every connector on the card it opens and
   follows displays plugged in or out of that card, but all of them show the
   same frame: there is no extended desktop, and a display on another card
@@ -112,8 +123,9 @@ working part.
 - Wi-Fi, Bluetooth and power modes in Settings. The **Network** page uses
   NetworkManager, which lets the `networkmanager` group change networks.
   First-boot setup adds its account to that group. An older account isn't in
-  it, and its Network page says so until
-  `homectl update --member-of=wheel,networkmanager <user>` adds it. The
+  it, and its Network page says so until an administrator runs
+  `losos-admin-call call losos-account administrator <user> < /dev/null`, or
+  `standard` for someone who isn't one, which adds it. The
   **Bluetooth** page pairs without prompting, so devices that need a passkey
   typed or compared don't pair. None of the three pages has run against a real
   adapter or `power-profiles-daemon` on hardware. The palette's Power Mode rows
@@ -161,11 +173,13 @@ working part.
   virt-manager is not filtered, and on a PC with a public address a red machine
   is not kept from it. A new label applies at the machine's next start
   ([Labels on the network](Virtual-machine-desktop#labels-on-the-network)).
-- [App machines](App-machines). Flatpak apps draw in software, so Flathub
-  games run slower than they would on the host's graphics card. Screen
-  sharing, the camera and the secret portal don't work in them, because an
-  open file cannot cross into a machine. Apps leave the old Flatpak machine by
-  themselves only for administrators, because anyone else would get an
+- [App machines](App-machines). Flatpak apps draw on an AMD or Intel
+  graphics card, which no test does with a real one, and on the processor with
+  NVIDIA's own driver. Their windows are copied to the desktop, so Flathub
+  games run slower than they would without a machine, and they decode video on
+  the processor. Screen sharing and the camera don't work in them, because an
+  open file cannot cross into a machine. Apps leave the old Flatpak machine
+  by themselves only for administrators, because anyone else would get an
   unexpected password dialog.
 - Windows and other distributions. No Windows has been installed from the
   Windows tools CD, so its answer file, drivers and first sign-in have only
@@ -195,6 +209,10 @@ working part.
     Files. WebDAV has not been tried against a server.
   - `sftp-server` in sys-files is not chrooted to the volume it serves. Only
     the host can ask for a volume.
+- [Schizo mode](Schizo-mode) doesn't follow a company's box. The code that
+  asks the box is there (`src/losos-login-bridge/src/schizo.rs`), but nothing
+  runs it. Before anything does, it has to leave alone a mode the person turned
+  on themselves, which today it would turn off.
 - [The portal machine](The-portal-machine):
   - Its dialogs open as separate windows, not attached to the app's window,
     which is on another machine's display.
@@ -205,9 +223,9 @@ working part.
     in the machine.
   - Changes on the host to a picked folder after the copy don't reach the
     machine.
-  - Only the files and screenshot portals copy files. Other portals that pass a
-    file, such as the Account portal's picture, give a machine's app a path it
-    can't open.
+  - A machine's app that asks to keep the screen on through the Inhibit
+    portal is not heard, and some portals have no backend. [Portal backends](Portal-backends#gaps)
+    lists each gap.
 - The LosOS boxes machine routes other machines' connections to a box only on
   ports 80 and 443, by name. An app's own port on a box is reached directly,
   and a machine that knows a box's address can bypass the

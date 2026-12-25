@@ -1,4 +1,5 @@
 - [LosOS Desktop](Home)
+- [What it looks like](What-it-looks-like)
 - [Building](Building)
 - [When something goes wrong](When-something-goes-wrong)
 - [Reporting a problem](Reporting-a-problem)
@@ -9,6 +10,7 @@
   - [The network machine](The-network-machine)
   - [The files machine](The-files-machine)
   - [The portal machine](The-portal-machine)
+  - [Portal backends](Portal-backends)
   - [Where the OS lives](Where-the-OS-lives)
   - [Hibernation](Hibernation)
   - [Hardware and NVIDIA](Hardware-and-NVIDIA)

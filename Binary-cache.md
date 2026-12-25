@@ -79,7 +79,9 @@ Five things are set up once, outside the repository:
    this variable for the optional update URL, so CI passes `--impure` when
    it builds, checks and collects the release. CI uploads signed cache paths
    to GHCR whenever `NIX_CACHE_SIGNING_KEY` is set, whether or not this URL
-   is configured.
+   is configured. Only a run on main or on a nightly's tag uploads them; a
+   pull request's run, or one started by hand on another branch, reads the
+   cache and writes nothing.
 5. **The update signing key**, which every image trusts and every release
    is signed with. Make it on a machine you trust, with no passphrase,
    because CI signs unattended:
@@ -104,7 +106,8 @@ Five things are set up once, outside the repository:
    secret half. An image trusts only the keys it shipped with, so if the key
    is lost, every installed machine stops taking updates until it is
    reinstalled. A key that is still at hand can be replaced, as the next
-   section says.
+   section says. The [release key](provisioning/release-key/README.md) signs
+   the same manifest beside this one and is set up separately.
 
 > [!WARNING]
 > Before setting `LOSOS_PROXY_URL`, check the public deployment without a
