@@ -1,4 +1,4 @@
-An app from Flathub is someone else's code. So on a PC each one runs in a
+An app from Flathub or FlatPark is someone else's code. So on a PC each one runs in a
 machine of its own: a [libkrun](https://github.com/containers/libkrun)
 machine that starts when the app is opened and ends when the app does. It
 has no disk image, no firmware and no login, and libvirt has no part in it.
@@ -180,9 +180,10 @@ reaches the same two. So this is what the card adds, and no more:
 - **Sandboxes within the app.** Chromium's tabs and what reads pictures for
   GNOME's apps run in sandboxes of their own, which Flatpak's portal starts.
   The host's would start them on the host, so apps cannot reach it, and each
-  machine has one of its own behind the runtime's `flatpak-spawn`. A program
-  that calls the portal without `flatpak-spawn`, as Steam does, gets no
-  answer.
+  machine has one of its own. Calls to `org.freedesktop.portal.Flatpak` on
+  the session bus, including those from zypak, go to that portal, with the
+  open files they pass. Other session-bus traffic still goes to the host's
+  proxy.
 - **The graphics card.** An app draws on it, but its windows cross to the
   desktop as pixels, which costs a copy. Video is decoded on the processor.
 
